@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>iPhone Simulator</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#08090d;color:white;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#26334d 0,#10131d 42%,#050609 100%)}
+.phone{width:min(92vw,430px);height:min(94vh,880px);padding:9px;border-radius:52px;background:linear-gradient(135deg,#777d88,#171a20 22%,#050608 75%,#777d88);box-shadow:0 30px 90px #000b,inset 0 0 0 2px #aab0bb;position:relative}
+.screen{height:100%;border-radius:44px;overflow:hidden;position:relative;background:#1d2946}
+.wall{position:absolute;inset:0;background:radial-gradient(ellipse at 28% 22%,#ffb0c6 0,transparent 26%),radial-gradient(ellipse at 75% 36%,#9c8bff 0,transparent 30%),radial-gradient(ellipse at 45% 75%,#ff8d9f 0,transparent 33%),linear-gradient(145deg,#202d5a,#5a4a83 48%,#ed8a9d)}
+.status{position:absolute;top:14px;left:25px;right:25px;display:flex;justify-content:space-between;font-size:13px;font-weight:650;z-index:5;text-shadow:0 1px 4px #0006}
+.island{position:absolute;z-index:8;top:9px;left:50%;transform:translateX(-50%);width:104px;height:29px;border-radius:20px;background:#050505;box-shadow:0 1px 4px #0008}
+.lock{position:absolute;inset:0;z-index:3;text-align:center;padding-top:105px;transition:.35s}
+.date{font-size:17px;font-weight:500;text-shadow:0 2px 8px #0006}.clock{font-size:76px;letter-spacing:-4px;font-weight:300;line-height:1.1;text-shadow:0 3px 12px #0005}
+.lockbottom{position:absolute;bottom:34px;left:0;right:0;display:flex;justify-content:space-around;align-items:center}
+.round{width:48px;height:48px;border-radius:50%;background:#ffffff30;backdrop-filter:blur(15px);display:grid;place-items:center;font-size:21px;border:1px solid #ffffff35}
+.swipe{font-size:13px;opacity:.9;margin-top:15px;text-shadow:0 1px 5px #000}
+.home{position:absolute;inset:0;z-index:2;padding:64px 20px 95px;display:none}
+.widget{height:115px;border-radius:23px;padding:14px 17px;background:#ffffff25;backdrop-filter:blur(20px);border:1px solid #ffffff30;margin-bottom:23px}
+.wday{font-size:13px;opacity:.85}.wtemp{font-size:34px;font-weight:300}.wsub{font-size:12px;opacity:.85}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 12px}
+.app{text-align:center;font-size:11px;text-shadow:0 1px 4px #0008}.ico{width:56px;height:56px;border-radius:15px;margin:0 auto 6px;display:grid;place-items:center;font-size:28px;background:linear-gradient(145deg,#ffffff55,#ffffff1c);box-shadow:0 4px 12px #0003;border:1px solid #ffffff40}
+.dock{position:absolute;bottom:17px;left:15px;right:15px;height:78px;border-radius:26px;background:#ffffff35;backdrop-filter:blur(22px);display:flex;justify-content:space-evenly;align-items:center;border:1px solid #ffffff30}
+.dock .ico{margin:0;width:52px;height:52px}
+.control{position:absolute;inset:0;z-index:7;background:#10131bdc;backdrop-filter:blur(30px);padding:70px 20px 25px;display:none}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{min-height:76px;border-radius:20px;background:#ffffff20;padding:14px;font-size:14px}.tile.big{grid-row:span 2;min-height:165px}.brightness{height:90px;border-radius:20px;background:linear-gradient(90deg,#fff9,#ffffff25);margin-top:13px;padding:15px;color:#222}
+.homebar{position:absolute;z-index:10;bottom:7px;left:50%;transform:translateX(-50%);width:112px;height:5px;border-radius:8px;background:white;opacity:.9}
+.hint{position:absolute;bottom:0;left:0;right:0;height:25px;z-index:11}
+.toast{position:absolute;z-index:20;top:55px;left:50%;transform:translateX(-50%);background:#171923dd;padding:10px 16px;border-radius:18px;font-size:12px;white-space:nowrap;display:none}
+</style></head><body>
+<div class="phone"><div class="screen"><div class="wall"></div>
+<div class="status"><span id="time">9:41</span><span>●●●  ▰</span></div><div class="island"></div>
+<div class="lock" id="lock"><div class="date">Неділя, 6 грудня</div><div class="clock" id="clock">9:41</div><div class="lockbottom"><div class="round" onclick="notice('Ліхтарик — демо')">🔦</div><div class="round" onclick="notice('Камера — демо')">📷</div></div><div class="swipe">Проведіть угору, щоб відкрити</div></div>
+<div class="home" id="home"><div class="widget"><div class="wday">НЕДІЛЯ · ПОГОДА</div><div class="wtemp">☀️  18°</div><div class="wsub">Місцями сонячно · демо-віджет</div></div>
+<div class="apps" id="apps"></div></div>
+<div class="dock" id="dock" style="display:none"></div>
+<div class="control" id="control"><div style="font-size:25px;font-weight:650;margin-bottom:20px">Центр керування</div><div class="cgrid">
+<div class="tile big">◉  Підключення<br><br>◉ Wi‑Fi<br><br>◉ Bluetooth<br><br>◉ Авіарежим</div>
+<div class="tile">☾  Фокусування</div><div class="tile">▣  Повтор екрана</div></div><div class="brightness">☼　Яскравість</div><div class="brightness" style="height:62px;margin-top:10px">♫　Гучність</div></div>
+<div class="toast" id="toast"></div><div class="homebar" id="bar"></div><div class="hint" id="hint"></div>
+</div></div>
+<script>
+const names=[['Повідомлення','💬'],['Календар','📅'],['Фото','🌸'],['Камера','📷'],['Пошта','✉️'],['Нотатки','📝'],['Годинник','⏰'],['Погода','☀️'],['Мапи','🗺️'],['Музика','🎵'],['Налаштування','⚙️'],['Телефон','📞']];
+const apps=document.getElementById('apps'),dock=document.getElementById('dock');
+names.slice(0,8).forEach(([n,e])=>apps.innerHTML+=`<div class="app" onclick="notice('${n} — лише декорація')"><div class="ico">${e}</div>${n}</div>`);
+names.slice(8).forEach(([n,e])=>apps.innerHTML+=`<div class="app" onclick="notice('${n} — лише декорація')"><div class="ico">${e}</div>${n}</div>`);
+[['📞','Телефон'],['🌐','Safari'],['💬','Повідомлення'],['🎵','Музика']].forEach(([e,n])=>dock.innerHTML+=`<div class="ico" onclick="notice('${n} — демо')">${e}</div>`);
+let unlocked=false,cc=false;
+function unlock(){if(!unlocked){unlocked=true;document.getElementById('lock').style.display='none';document.getElementById('home').style.display='block';dock.style.display='flex';}}
+function notice(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',1500)}
+document.getElementById('hint').addEventListener('click',()=>{if(cc){cc=false;document.getElementById('control').style.display='none';}else unlock()});
+document.getElementById('bar').addEventListener('click',()=>{if(cc){cc=false;document.getElementById('control').style.display='none'}else if(unlocked){unlocked=false;document.getElementById('home').style.display='none';dock.style.display='none';document.getElementById('lock').style.display='block'}});
+let startY=0;document.querySelector('.screen').addEventListener('touchstart',e=>startY=e.touches[0].clientY);
+document.querySelector('.screen').addEventListener('touchend',e=>{let dy=e.changedTouches[0].clientY-startY;if(startY<90&&dy>65){cc=true;document.getElementById('control').style.display='block'}else if(dy< -65)unlock()});
+function tick(){let d=new Date();let t=d.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});document.getElementById('time').textContent=t;document.getElementById('clock').textContent=t}
+tick();setInterval(tick,10000);
+</script></body></html>
